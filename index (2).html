@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Klikk-spillet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 15px 25px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .box {
+      background: #222;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Klikk-spillet</h1>
+
+<div class="box">
+  <p>Poeng: <span id="score">0</span></p>
+  <p>Poeng per klikk: <span id="perClick">1</span></p>
+  <button onclick="clickGame()">Klikk meg!</button>
+</div>
+
+<div class="box">
+  <h2>⬆️ Oppgraderinger</h2>
+  <p>Kostnad: <span id="upgradeCost">10</span></p>
+  <button onclick="upgrade()">Kjøp +1 per klikk</button>
+</div>
+
+<div class="box">
+  <h2>🏆 Leaderboard</h2>
+  <p>Highscore: <span id="highscore">0</span></p>
+</div>
+
+<script>
+  let score = 0;
+  let perClick = 1;
+  let upgradeCost = 10;
+
+  // hent highscore fra nettleseren
+  let highscore = localStorage.getItem("highscore") || 0;
+  document.getElementById("highscore").textContent = highscore;
+
+  function clickGame() {
+    score += perClick;
+    document.getElementById("score").textContent = score;
+
+    if (score > highscore) {
+      highscore = score;
+      localStorage.setItem("highscore", highscore);
+      document.getElementById("highscore").textContent = highscore;
+    }
+  }
+
+  function upgrade() {
+    if (score >= upgradeCost) {
+      score -= upgradeCost;
+      perClick++;
+      upgradeCost = Math.floor(upgradeCost * 1.7);
+
+      document.getElementById("score").textContent = score;
+      document.getElementById("perClick").textContent = perClick;
+      document.getElementById("upgradeCost").textContent = upgradeCost;
+    } else {
+      alert("Ikke nok poeng!");
+    }
+  }
+</script>
+
+</body>
+</html>
